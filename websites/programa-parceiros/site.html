@@ -897,7 +897,7 @@ const simu=()=>{const price=+$('#splan').value,n=+$('#scli').value,svc=+$('#ssvc
 ['splan','scli','ssvc','sren'].forEach(id=>$('#'+id).addEventListener('input',simu));simu();
 
 /* ---------- contact links ---------- */
-const CONTACT={wa:'', cal:''}; // wa: número com DDI, só dígitos (ex.: 5511999999999); cal: link do Calendly
+const CONTACT={wa:'5511943467742', cal:'https://calendly.com/guiotti/partners'}; // wa: número com DDI, só dígitos (ex.: 5511999999999); cal: link do Calendly
 const WA_TXT='Olá! Vi o site do Programa de Parceiros Bitrix24 e gostaria de falar com um gerente.';
 $$('.js-wa').forEach(a=>{if(CONTACT.wa)a.href='https://wa.me/'+CONTACT.wa+'?text='+encodeURIComponent(WA_TXT);else{a.removeAttribute('target');a.title='Número a definir'}});
 $$('.js-cal').forEach(a=>{if(CONTACT.cal)a.href=CONTACT.cal;else{a.removeAttribute('target');a.title='Link a definir'}});
