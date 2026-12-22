@@ -332,11 +332,11 @@ input[type=range]{width:100%;accent-color:#2FC6F6;height:32px}
 .tl .fx{font-size:12.5px;color:var(--muted)}
 .tl .v{grid-area:v;text-align:right;font:700 15px Montserrat,sans-serif}.tl .v small{display:block;font:400 12px "Open Sans",sans-serif;color:var(--muted)}
 .tl.off .dd,.tl.off .qw,.tl.off .v,.tl.off .cx{opacity:.45}
-.tl .cx{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px}.tl .cx[hidden]{display:none}
-.tl .cx label{display:grid;gap:2px;font-size:12px;color:var(--muted)}
-.tl input[type=text],.tl .cx input{height:40px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:15px}
-.tl.ex{grid-template-columns:28px minmax(0,1fr) 88px 112px;grid-template-areas:none}.tl.ex .exn{display:grid;gap:2px;font-size:12px;color:var(--muted)}
-.tl.ex .exr{grid-column:2/-1;display:flex;justify-content:space-between;align-items:end;gap:10px}.tl.ex .exr label{display:grid;gap:2px;font-size:12px;color:var(--muted);width:150px}
+.tl .cx{display:contents}.tl .cx[hidden]{display:none}
+.tl.cu{grid-template-areas:"c d q v" ". n p p"}
+.tl .fl{display:grid;gap:4px;font-size:12px;line-height:1.2;color:var(--muted)}.tl .fl.n{grid-area:n}.tl .fl.p{grid-area:p}
+.tl input[type=text],.tl .fl input{height:40px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:15px;color:var(--ink)}
+.tl.ex{grid-template-areas:"c n q v" "x . p p"}.tl.ex .ck{grid-area:c}.tl.ex .qw{grid-area:q}.tl.ex .v{grid-area:v}.tl.ex .xdel{grid-area:x;justify-self:center}
 .xdel{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:16px;line-height:1;display:grid;place-items:center}.xdel:hover{color:#E0484E;border-color:#E0484E}
 .addt{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px dashed var(--navy);background:transparent;color:var(--navy);font:700 14.5px Montserrat,sans-serif}.addt:hover{background:var(--soft)}
 .res{position:sticky;top:90px;background:linear-gradient(160deg,#0066A1,#06172A);color:#fff;border-radius:22px;padding:28px}
@@ -347,7 +347,7 @@ input[type=range]{width:100%;accent-color:#2FC6F6;height:32px}
 .res ul{margin:14px 0 0;padding:0 0 0 18px;color:#CFE6F5;font-size:14px;display:grid;gap:4px}
 .src{font-size:13px;color:var(--muted);margin-top:14px}
 @media(max-width:1000px){.calc{grid-template-columns:1fr}.res{position:static}}
-@media(max-width:560px){.tl{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c d d" ". q v"}.tl .cx{grid-template-columns:1fr}.tl.ex{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}.tl.ex .exn{grid-column:2/-1}.tl.ex .exr label{width:auto;flex:1}}
+@media(max-width:560px){.tl{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c d d" ". q v"}.tl.cu{grid-template-areas:"c d d" ". q v" ". n n" ". p p"}.tl.ex{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c n n" ". q v" "x p p"}}
 </style>
 <section class="band eco" id="economia">
   <div class="wrap">
@@ -824,10 +824,10 @@ const T=[
 ];
 const TIERS=[['Basic',5,279,399],['Standard',50,559,799],['Professional',100,1119,1599],['Enterprise 250',250,2239,3199],['Enterprise 500',500,3599,5149],['Enterprise 1.000',1000,4479,6399]];
 const tools=$('#tools');
-tools.innerHTML=T.map((t,i)=>`<div class="tl" id="tl${i}"><input class="ck" type="checkbox" id="c${i}" ${t.on?'checked':''} aria-label="Usa ${esc(t.n)}"><div class="dd" id="d${i}"></div>${t.s==='fix'?'<div class="qw fx">por empresa</div>':`<div class="qw"><small>licenças</small><input type="number" min="0" id="q${i}" aria-label="Licenças de ${esc(t.n)}"></div>`}<span class="v" id="v${i}"></span><div class="cx" id="cx${i}" hidden><label>Nome da ferramenta<input type="text" id="cn${i}" placeholder="Ex.: ${esc(t.n)} que você usa" maxlength="60"></label><label>${t.s==='fix'?'Valor pago por mês (R$)':'Valor mensal por licença (R$)'}<input type="number" min="0" step="0.01" inputmode="decimal" id="cp${i}" placeholder="0,00"></label></div></div>`).join('');
+tools.innerHTML=T.map((t,i)=>`<div class="tl" id="tl${i}"><input class="ck" type="checkbox" id="c${i}" ${t.on?'checked':''} aria-label="Usa ${esc(t.n)}"><div class="dd" id="d${i}"></div>${t.s==='fix'?'<div class="qw fx">por empresa</div>':`<div class="qw"><small>licenças</small><input type="number" min="0" id="q${i}" aria-label="Licenças de ${esc(t.n)}"></div>`}<span class="v" id="v${i}"></span><div class="cx" id="cx${i}" hidden><label class="fl n">Nome da ferramenta<input type="text" id="cn${i}" placeholder="Qual ferramenta você usa" maxlength="60"></label><label class="fl p">${t.s==='fix'?'Valor por mês (R$)':'Valor por licença/mês (R$)'}<input type="number" min="0" step="0.01" inputmode="decimal" id="cp${i}" placeholder="0,00"></label></div></div>`).join('');
 const xtools=$('#xtools');let xn=0;
 const xrow=()=>{const k=xn++;const d=document.createElement('div');d.className='tl ex';d.id='xr'+k;
-  d.innerHTML=`<input class="ck" type="checkbox" checked aria-label="Usa esta ferramenta"><label class="exn">Ferramenta<input type="text" placeholder="Nome da ferramenta" maxlength="60"></label><div class="qw"><small>licenças</small><input type="number" min="0" value="1" aria-label="Licenças"></div><span class="v"></span><div class="exr"><label>Valor mensal por licença (R$)<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label><button type="button" class="xdel" aria-label="Remover ferramenta">×</button></div>`;
+  d.innerHTML=`<input class="ck" type="checkbox" checked aria-label="Usa esta ferramenta"><label class="fl n">Outra ferramenta<input type="text" placeholder="Qual ferramenta você usa" maxlength="60"></label><div class="qw"><small>licenças</small><input type="number" min="0" value="1" aria-label="Licenças"></div><span class="v"></span><button type="button" class="xdel" aria-label="Remover ferramenta">×</button><label class="fl p">Valor por licença/mês (R$)<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>`;
   xtools.appendChild(d);d.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));d.querySelector('.ck').onchange=calc;d.querySelector('.xdel').onclick=()=>{d.remove();calc()};d.querySelector('input[type=text]').focus();calc()};
 $('#addT').onclick=xrow;
 const touched=new Set(),pick=[];let ed='v';
@@ -835,7 +835,7 @@ const calc=()=>{const team=+$('#team').value;let sales=+$('#sales').value;if(sal
   $('#teamO').textContent=team.toLocaleString('pt-BR');$('#salesO').textContent=sales.toLocaleString('pt-BR');
   let tot=0,need=0,why=[];
   T.forEach((t,i)=>{const on=$('#c'+i).checked,q=$('#q'+i);if(q&&!touched.has(i))q.value=Math.max(1,Math.round((t.s==='all'?team:sales)*(t.q||1)));
-    const pk=pick[i](),cu=pk===t.o.length;$('#cx'+i).hidden=!cu;const price=cu?Math.max(0,+$('#cp'+i).value||0):t.o[pk][1],cost=on?price*(q?+q.value:1):0;$('#tl'+i).classList.toggle('off',!on);$('#v'+i).innerHTML=on?`${R(cost)}<small>${q?R(price)+' × '+(+q.value).toLocaleString('pt-BR'):'preço fixo'}</small>`:`—<small>${R(price)}${q?'/licença':'/mês'}</small>`;tot+=cost;
+    const pk=pick[i](),cu=pk===t.o.length;$('#cx'+i).hidden=!cu;$('#tl'+i).classList.toggle('cu',cu);const price=cu?Math.max(0,+$('#cp'+i).value||0):t.o[pk][1],cost=on?price*(q?+q.value:1):0;$('#tl'+i).classList.toggle('off',!on);$('#v'+i).innerHTML=on?`${R(cost)}<small>${q?R(price)+' × '+(+q.value).toLocaleString('pt-BR'):'preço fixo'}</small>`:`—<small>${R(price)}${q?'/licença':'/mês'}</small>`;tot+=cost;
     if(on&&t.min&&t.min>need){need=t.min}if(on&&t.min)why.push([t.min,t.why])});
   $$('#xtools .tl').forEach(d=>{const on=d.querySelector('.ck').checked,ins=d.querySelectorAll('input[type=number]'),q=+ins[0].value||0,price=Math.max(0,+ins[1].value||0),cost=on?q*price:0;
     d.classList.toggle('off',!on);d.querySelector('.v').innerHTML=on?`${R(cost)}<small>${R(price)} × ${q.toLocaleString('pt-BR')}</small>`:`—<small>${R(price)}/licença</small>`;tot+=cost});
