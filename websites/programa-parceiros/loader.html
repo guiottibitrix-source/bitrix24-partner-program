@@ -1,0 +1,39 @@
+<meta charset="UTF-8">
+<title>Bitrix24 e Programa de Parceiros</title>
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#F4F8FC}
+#pp-site{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;display:block;background:#F4F8FC;z-index:1}
+#pp-msg{position:fixed;inset:0;display:grid;place-items:center;color:#40546A;font:16px/1.5 'Open Sans',Arial,sans-serif;text-align:center;padding:24px}
+</style>
+<div id="pp-msg">Carregando…</div>
+<iframe id="pp-site" title="Bitrix24 e Programa de Parceiros" allow="fullscreen" allowfullscreen hidden></iframe>
+<script>
+(function(){
+  /* Loads the site from its public GitHub repository, so it can be updated without editing this block. The site runs in an iframe so the Bitrix24 theme CSS cannot restyle it. */
+  var SRC=['https://raw.githubusercontent.com/guiottibitrix-source/bitrix24-partner-program/main/websites/programa-parceiros/site.html',
+           'https://cdn.jsdelivr.net/gh/guiottibitrix-source/bitrix24-partner-program@main/websites/programa-parceiros/site.html'];
+  var frame=document.getElementById('pp-site'), msg=document.getElementById('pp-msg');
+  function load(i){
+    if(i>=SRC.length){msg.textContent='Não foi possível carregar a página. Recarregue para tentar de novo.';return;}
+    fetch(SRC[i]+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok) throw 0; return r.text();}).then(function(html){
+      frame.addEventListener('load',function(){
+        msg.hidden=true;
+        var d=frame.contentDocument, w=frame.contentWindow;
+        try{w.focus();}catch(e){}
+        // In a srcdoc iframe "#section" resolves against the outer page's address, so handle in-page links here
+        d.addEventListener('click',function(e){
+          var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+          var h=a.getAttribute('href');
+          if(h.charAt(0)==='#'){
+            e.preventDefault();
+            var t=h.length>1&&d.getElementById(decodeURIComponent(h.slice(1)));
+            if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); else w.scrollTo({top:0,behavior:'smooth'});
+          } else if(/^https?:/i.test(h)&&!a.target){a.target='_blank'; a.rel='noopener';}
+        },true);
+      });
+      frame.hidden=false; frame.srcdoc=html;
+    }).catch(function(){load(i+1);});
+  }
+  load(0);
+})();
+</script>
