@@ -925,6 +925,7 @@ const verdict=()=>{const done=ans.filter(a=>a!==null).length,picked=ans.map((a,i
   else if(!need.length){t='Você está preparado para começar';p='Faça sua inscrição agora mesmo e um de nossos gerentes entrará em contato.';showSign=true}
   else{kick=(picked[3][1]<2)||(picked[4][1]===0);
     if(neg>Q.length/2){t='Agora não é o momento';p='Antes de entrar no programa, é necessário:'}
+    else if(need.length===1&&picked[4][1]===0){t='Você está quase lá';p='Você tem a estrutura para começar, mas ainda não tem clientes. Para vender nos primeiros 3 meses, é necessário:'}
     else{t='Você está quase lá';p='Para começar com o pé direito, é necessário:'}}
   $('#vT').textContent=t;$('#vP').textContent=p;
   const vn=$('#vN');vn.hidden=done<Q.length||!need.length;vn.innerHTML=need.map(x=>`<li>${esc(x[0].toUpperCase()+x.slice(1))}.</li>`).join('');
